@@ -207,10 +207,15 @@
     .intro.stage-wheel .intro-wheel { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(0deg); }
     /* Stage 3: move the single Rotary Wheel into the lockup position first. */
     .intro.stage-wheel-position .intro-wheel {
-      left: 77.4%;
-      top: 33.4%;
-      width: 156px;
-      height: 156px;
+      /*
+       * Align the standalone wheel to the gear's actual position in the
+       * supplied 398 × 150 full club logo: x≈294, y≈3, gear≈101 × 100.
+       * Coordinates account for the transparent padding in rotary-wheel.png.
+       */
+      left: 73.6%;
+      top: 1.15%;
+      width: 161px;
+      height: 161px;
       transform: translate(0,0) scale(1) rotate(360deg);
     }
     /* Stage 3b: reveal the wordmark only after the wheel has settled. */
