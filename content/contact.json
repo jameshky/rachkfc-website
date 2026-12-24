@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "location": "Hong Kong",
+  "sponsoringClub": "Rotary Club of Hong Kong Financial Centre",
+  "charitableStatus": {
+    "section": "Section 88",
+    "reference": "91/19650"
+  },
+  "publicContact": {
+    "email": null,
+    "phone": null,
+    "postalAddress": null
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/rachkfc/",
+    "facebook": "https://www.facebook.com/rotaracthkfc/",
+    "linkedin": "https://www.linkedin.com/company/rotaracthkfc/posts/",
+    "linktree": "https://linktr.ee/rachkfc"
+  },
+  "externalForms": {
+    "membership": {
+      "url": "https://linktr.ee/rachkfc",
+      "provider": "Linktree",
+      "directFormUrlConfirmed": false
+    },
+    "donation": {
+      "url": "https://linktr.ee/rachkfc",
+      "provider": "Linktree",
+      "label": "RACHKFC 2025 Donation Form",
+      "requiresCurrentValidityCheck": true
+    }
+  }
+}
