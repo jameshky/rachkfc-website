@@ -35,3 +35,8 @@ The project is static and can be hosted on GitHub Pages from the repository root
 ## Responsive interface notes
 - The duplicated centre Rotary Wheel is hidden in portrait orientation and remains visible on desktop and landscape layouts.
 - Decorative symbols in the impact and contact cards have been replaced with matching line-style SVG icons.
+
+
+## Phone header alignment
+- On portrait phones, the full Club wordmark is pinned to the left edge and social icons, language selector and menu are pinned to the right edge, leaving the centre intentionally empty.
+- The independent centre Rotary Wheel remains visible on desktop and landscape layouts, and is hidden on portrait layouts.
