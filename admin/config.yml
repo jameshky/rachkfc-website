@@ -11,7 +11,7 @@ backend:
   squash_merges: true
 publish_mode: editorial_workflow
 media_folder: uploads
-public_folder: uploads
+public_folder: /uploads
 locale: en
 collections:
   - name: site
