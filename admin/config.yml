@@ -1,0 +1,1259 @@
+# RACHKFC Decap CMS configuration
+# Replace the base_url placeholder after deploying the free Cloudflare Worker.
+backend:
+  name: github
+  repo: jameshky/rachkfc-website
+  branch: main
+  base_url: "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev"
+  auth_endpoint: /auth
+  site_domain: jameshky.github.io
+  open_authoring: true
+  squash_merges: true
+publish_mode: editorial_workflow
+media_folder: uploads
+public_folder: uploads
+locale: en
+collections:
+  - name: site
+    label: "Site & Navigation"
+    files:
+      - name: site-settings
+        label: "Site settings, bilingual copy & social links"
+        file: content/site.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Site identity"
+            name: "site"
+            widget: object
+            fields:
+              - label: "Club name"
+                name: "name"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+                    required: true
+              - label: "Short name"
+                name: "shortName"
+                widget: string
+              - label: "Default language"
+                name: "defaultLanguage"
+                widget: select
+                options: ["en", "zh"]
+                default: en
+              - label: "Supported languages"
+                name: "supportedLanguages"
+                widget: list
+                fields:
+                  - label: "Language code"
+                    name: "code"
+                    widget: string
+          - label: "Homepage translations"
+            name: "translations"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: object
+                fields:
+                  - label: "intro.eyebrow"
+                    name: "intro.eyebrow"
+                    widget: string
+                  - label: "intro.mottoZh"
+                    name: "intro.mottoZh"
+                    widget: string
+                  - label: "nav.home"
+                    name: "nav.home"
+                    widget: string
+                  - label: "nav.about"
+                    name: "nav.about"
+                    widget: string
+                  - label: "nav.impact"
+                    name: "nav.impact"
+                    widget: string
+                  - label: "nav.stories"
+                    name: "nav.stories"
+                    widget: string
+                  - label: "nav.rotary"
+                    name: "nav.rotary"
+                    widget: string
+                  - label: "nav.join"
+                    name: "nav.join"
+                    widget: string
+                  - label: "nav.contact"
+                    name: "nav.contact"
+                    widget: string
+                  - label: "nav.menu"
+                    name: "nav.menu"
+                    widget: string
+                  - label: "menu.kicker"
+                    name: "menu.kicker"
+                    widget: string
+                  - label: "hero.eyebrow"
+                    name: "hero.eyebrow"
+                    widget: string
+                  - label: "hero.title"
+                    name: "hero.title"
+                    widget: string
+                  - label: "hero.copy"
+                    name: "hero.copy"
+                    widget: string
+                  - label: "hero.cta"
+                    name: "hero.cta"
+                    widget: string
+                  - label: "hero.secondary"
+                    name: "hero.secondary"
+                    widget: string
+                  - label: "hero.side"
+                    name: "hero.side"
+                    widget: string
+                  - label: "about.photoCaption"
+                    name: "about.photoCaption"
+                    widget: string
+                  - label: "about.label"
+                    name: "about.label"
+                    widget: string
+                  - label: "about.title"
+                    name: "about.title"
+                    widget: string
+                  - label: "about.copy"
+                    name: "about.copy"
+                    widget: string
+                  - label: "about.copy2"
+                    name: "about.copy2"
+                    widget: string
+                  - label: "about.cta"
+                    name: "about.cta"
+                    widget: string
+                  - label: "impact.label"
+                    name: "impact.label"
+                    widget: string
+                  - label: "impact.title"
+                    name: "impact.title"
+                    widget: string
+                  - label: "impact.copy"
+                    name: "impact.copy"
+                    widget: string
+                  - label: "impact.youth"
+                    name: "impact.youth"
+                    widget: string
+                  - label: "impact.youthCopy"
+                    name: "impact.youthCopy"
+                    widget: string
+                  - label: "impact.community"
+                    name: "impact.community"
+                    widget: string
+                  - label: "impact.communityCopy"
+                    name: "impact.communityCopy"
+                    widget: string
+                  - label: "impact.sustainability"
+                    name: "impact.sustainability"
+                    widget: string
+                  - label: "impact.sustainabilityCopy"
+                    name: "impact.sustainabilityCopy"
+                    widget: string
+                  - label: "stories.label"
+                    name: "stories.label"
+                    widget: string
+                  - label: "stories.title"
+                    name: "stories.title"
+                    widget: string
+                  - label: "stories.cta"
+                    name: "stories.cta"
+                    widget: string
+                  - label: "stories.featureLabel"
+                    name: "stories.featureLabel"
+                    widget: string
+                  - label: "stories.featureTitle"
+                    name: "stories.featureTitle"
+                    widget: string
+                  - label: "stories.featureCopy"
+                    name: "stories.featureCopy"
+                    widget: string
+                  - label: "stories.featureLink"
+                    name: "stories.featureLink"
+                    widget: string
+                  - label: "stories.mini1Label"
+                    name: "stories.mini1Label"
+                    widget: string
+                  - label: "stories.mini1Title"
+                    name: "stories.mini1Title"
+                    widget: string
+                  - label: "stories.mini1Copy"
+                    name: "stories.mini1Copy"
+                    widget: string
+                  - label: "stories.mini2Label"
+                    name: "stories.mini2Label"
+                    widget: string
+                  - label: "stories.mini2Title"
+                    name: "stories.mini2Title"
+                    widget: string
+                  - label: "stories.mini2Copy"
+                    name: "stories.mini2Copy"
+                    widget: string
+                  - label: "rotary.label"
+                    name: "rotary.label"
+                    widget: string
+                  - label: "rotary.title"
+                    name: "rotary.title"
+                    widget: string
+                  - label: "rotary.copy"
+                    name: "rotary.copy"
+                    widget: string
+                  - label: "rotary.cta"
+                    name: "rotary.cta"
+                    widget: string
+                  - label: "join.label"
+                    name: "join.label"
+                    widget: string
+                  - label: "join.title"
+                    name: "join.title"
+                    widget: string
+                  - label: "join.copy"
+                    name: "join.copy"
+                    widget: string
+                  - label: "join.cta"
+                    name: "join.cta"
+                    widget: string
+                  - label: "footer.note"
+                    name: "footer.note"
+                    widget: string
+                  - label: "footer.explore"
+                    name: "footer.explore"
+                    widget: string
+                  - label: "footer.connect"
+                    name: "footer.connect"
+                    widget: string
+                  - label: "footer.contact"
+                    name: "footer.contact"
+                    widget: string
+                  - label: "footer.membership"
+                    name: "footer.membership"
+                    widget: string
+                  - label: "footer.partnership"
+                    name: "footer.partnership"
+                    widget: string
+              - label: "Traditional Chinese"
+                name: zh
+                widget: object
+                fields:
+                  - label: "intro.eyebrow"
+                    name: "intro.eyebrow"
+                    widget: string
+                  - label: "intro.mottoZh"
+                    name: "intro.mottoZh"
+                    widget: string
+                  - label: "nav.home"
+                    name: "nav.home"
+                    widget: string
+                  - label: "nav.about"
+                    name: "nav.about"
+                    widget: string
+                  - label: "nav.impact"
+                    name: "nav.impact"
+                    widget: string
+                  - label: "nav.stories"
+                    name: "nav.stories"
+                    widget: string
+                  - label: "nav.rotary"
+                    name: "nav.rotary"
+                    widget: string
+                  - label: "nav.join"
+                    name: "nav.join"
+                    widget: string
+                  - label: "nav.contact"
+                    name: "nav.contact"
+                    widget: string
+                  - label: "nav.menu"
+                    name: "nav.menu"
+                    widget: string
+                  - label: "menu.kicker"
+                    name: "menu.kicker"
+                    widget: string
+                  - label: "hero.eyebrow"
+                    name: "hero.eyebrow"
+                    widget: string
+                  - label: "hero.title"
+                    name: "hero.title"
+                    widget: string
+                  - label: "hero.copy"
+                    name: "hero.copy"
+                    widget: string
+                  - label: "hero.cta"
+                    name: "hero.cta"
+                    widget: string
+                  - label: "hero.secondary"
+                    name: "hero.secondary"
+                    widget: string
+                  - label: "hero.side"
+                    name: "hero.side"
+                    widget: string
+                  - label: "about.photoCaption"
+                    name: "about.photoCaption"
+                    widget: string
+                  - label: "about.label"
+                    name: "about.label"
+                    widget: string
+                  - label: "about.title"
+                    name: "about.title"
+                    widget: string
+                  - label: "about.copy"
+                    name: "about.copy"
+                    widget: string
+                  - label: "about.copy2"
+                    name: "about.copy2"
+                    widget: string
+                  - label: "about.cta"
+                    name: "about.cta"
+                    widget: string
+                  - label: "impact.label"
+                    name: "impact.label"
+                    widget: string
+                  - label: "impact.title"
+                    name: "impact.title"
+                    widget: string
+                  - label: "impact.copy"
+                    name: "impact.copy"
+                    widget: string
+                  - label: "impact.youth"
+                    name: "impact.youth"
+                    widget: string
+                  - label: "impact.youthCopy"
+                    name: "impact.youthCopy"
+                    widget: string
+                  - label: "impact.community"
+                    name: "impact.community"
+                    widget: string
+                  - label: "impact.communityCopy"
+                    name: "impact.communityCopy"
+                    widget: string
+                  - label: "impact.sustainability"
+                    name: "impact.sustainability"
+                    widget: string
+                  - label: "impact.sustainabilityCopy"
+                    name: "impact.sustainabilityCopy"
+                    widget: string
+                  - label: "stories.label"
+                    name: "stories.label"
+                    widget: string
+                  - label: "stories.title"
+                    name: "stories.title"
+                    widget: string
+                  - label: "stories.cta"
+                    name: "stories.cta"
+                    widget: string
+                  - label: "stories.featureLabel"
+                    name: "stories.featureLabel"
+                    widget: string
+                  - label: "stories.featureTitle"
+                    name: "stories.featureTitle"
+                    widget: string
+                  - label: "stories.featureCopy"
+                    name: "stories.featureCopy"
+                    widget: string
+                  - label: "stories.featureLink"
+                    name: "stories.featureLink"
+                    widget: string
+                  - label: "stories.mini1Label"
+                    name: "stories.mini1Label"
+                    widget: string
+                  - label: "stories.mini1Title"
+                    name: "stories.mini1Title"
+                    widget: string
+                  - label: "stories.mini1Copy"
+                    name: "stories.mini1Copy"
+                    widget: string
+                  - label: "stories.mini2Label"
+                    name: "stories.mini2Label"
+                    widget: string
+                  - label: "stories.mini2Title"
+                    name: "stories.mini2Title"
+                    widget: string
+                  - label: "stories.mini2Copy"
+                    name: "stories.mini2Copy"
+                    widget: string
+                  - label: "rotary.label"
+                    name: "rotary.label"
+                    widget: string
+                  - label: "rotary.title"
+                    name: "rotary.title"
+                    widget: string
+                  - label: "rotary.copy"
+                    name: "rotary.copy"
+                    widget: string
+                  - label: "rotary.cta"
+                    name: "rotary.cta"
+                    widget: string
+                  - label: "join.label"
+                    name: "join.label"
+                    widget: string
+                  - label: "join.title"
+                    name: "join.title"
+                    widget: string
+                  - label: "join.copy"
+                    name: "join.copy"
+                    widget: string
+                  - label: "join.cta"
+                    name: "join.cta"
+                    widget: string
+                  - label: "footer.note"
+                    name: "footer.note"
+                    widget: string
+                  - label: "footer.explore"
+                    name: "footer.explore"
+                    widget: string
+                  - label: "footer.connect"
+                    name: "footer.connect"
+                    widget: string
+                  - label: "footer.contact"
+                    name: "footer.contact"
+                    widget: string
+                  - label: "footer.membership"
+                    name: "footer.membership"
+                    widget: string
+                  - label: "footer.partnership"
+                    name: "footer.partnership"
+                    widget: string
+          - label: "Social links"
+            name: "socialLinks"
+            widget: object
+            fields:
+              - label: "Instagram URL"
+                name: "instagram"
+                widget: string
+              - label: "Facebook URL"
+                name: "facebook"
+                widget: string
+              - label: "LinkedIn URL"
+                name: "linkedin"
+                widget: string
+              - label: "Linktree URL"
+                name: "linktree"
+                widget: string
+  - name: "annual-motto"
+    label: "Annual Motto"
+    files:
+      - name: "annual-motto-file"
+        label: "Annual Motto"
+        file: content/annual-motto.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Rotaract year"
+            name: "rotaractYear"
+            widget: string
+            hint: "Example: 2026-2027"
+          - label: "Annual motto"
+            name: "motto"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+  - name: impact-pillars
+    label: "Impact Pillars"
+    files:
+      - name: people
+        label: "People"
+        file: content/people.json
+        fields:
+          - label: "ID"
+            name: "id"
+            widget: hidden
+            default: people
+          - label: "Sort order"
+            name: "sortOrder"
+            widget: number
+          - label: "Section label"
+            name: "label"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Title"
+            name: "title"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Summary"
+            name: "summary"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: text
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: text
+                required: true
+          - label: "Content blocks"
+            name: "contentBlocks"
+            widget: list
+            fields:
+              - label: "Block ID"
+                name: "id"
+                widget: string
+                required: false
+              - label: "Block type"
+                name: "type"
+                widget: select
+                options: ["text", "image", "quote", "callout"]
+                default: text
+              - label: "Heading"
+                name: "heading"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+              - label: "Body"
+                name: "body"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: markdown
+                  - label: "繁體中文"
+                    name: zh
+                    widget: markdown
+              - label: "Image"
+                name: "image"
+                widget: image
+                required: false
+              - label: "Image caption"
+                name: "caption"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+      - name: community
+        label: "Community"
+        file: content/community.json
+        fields:
+          - label: "ID"
+            name: "id"
+            widget: hidden
+            default: community
+          - label: "Sort order"
+            name: "sortOrder"
+            widget: number
+          - label: "Section label"
+            name: "label"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Title"
+            name: "title"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Summary"
+            name: "summary"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: text
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: text
+                required: true
+          - label: "Content blocks"
+            name: "contentBlocks"
+            widget: list
+            fields:
+              - label: "Block ID"
+                name: "id"
+                widget: string
+                required: false
+              - label: "Block type"
+                name: "type"
+                widget: select
+                options: ["text", "image", "quote", "callout"]
+                default: text
+              - label: "Heading"
+                name: "heading"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+              - label: "Body"
+                name: "body"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: markdown
+                  - label: "繁體中文"
+                    name: zh
+                    widget: markdown
+              - label: "Image"
+                name: "image"
+                widget: image
+                required: false
+              - label: "Image caption"
+                name: "caption"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+      - name: future
+        label: "Future"
+        file: content/future.json
+        fields:
+          - label: "ID"
+            name: "id"
+            widget: hidden
+            default: future
+          - label: "Sort order"
+            name: "sortOrder"
+            widget: number
+          - label: "Section label"
+            name: "label"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Title"
+            name: "title"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Summary"
+            name: "summary"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: text
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: text
+                required: true
+          - label: "Content blocks"
+            name: "contentBlocks"
+            widget: list
+            fields:
+              - label: "Block ID"
+                name: "id"
+                widget: string
+                required: false
+              - label: "Block type"
+                name: "type"
+                widget: select
+                options: ["text", "image", "quote", "callout"]
+                default: text
+              - label: "Heading"
+                name: "heading"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+              - label: "Body"
+                name: "body"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: markdown
+                  - label: "繁體中文"
+                    name: zh
+                    widget: markdown
+              - label: "Image"
+                name: "image"
+                widget: image
+                required: false
+              - label: "Image caption"
+                name: "caption"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+  - name: "events"
+    label: "Events"
+    files:
+      - name: "events-file"
+        label: "Events"
+        file: content/events.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Event records"
+            name: "items"
+            widget: list
+            fields:
+              - label: "Record ID"
+                name: "id"
+                widget: string
+              - label: "Visibility"
+                name: "visibility"
+                widget: select
+                options: ["draft", "published"]
+                default: draft
+              - label: "Start date"
+                name: "startDate"
+                widget: string
+              - label: "End date"
+                name: "endDate"
+                widget: string
+                required: false
+              - label: "Event title"
+                name: "title"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+                    required: true
+              - label: "Summary"
+                name: "summary"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: text
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: text
+                    required: true
+              - label: "Location"
+                name: "location"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+              - label: "Full description"
+                name: "body"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: markdown
+                  - label: "繁體中文"
+                    name: zh
+                    widget: markdown
+              - label: "Cover image"
+                name: "image"
+                widget: image
+                required: false
+              - label: "Registration / information URL"
+                name: "registrationUrl"
+                widget: string
+                required: false
+  - name: "projects"
+    label: "Service Projects"
+    files:
+      - name: "projects-file"
+        label: "Service Projects"
+        file: content/projects.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Project records"
+            name: "items"
+            widget: list
+            fields:
+              - label: "Record ID"
+                name: "id"
+                widget: string
+              - label: "Visibility"
+                name: "visibility"
+                widget: select
+                options: ["draft", "published"]
+                default: draft
+              - label: "Start date"
+                name: "startDate"
+                widget: string
+                required: false
+              - label: "End date"
+                name: "endDate"
+                widget: string
+                required: false
+              - label: "Project title"
+                name: "title"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+                    required: true
+              - label: "Summary"
+                name: "summary"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: text
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: text
+                    required: true
+              - label: "Partners"
+                name: "partnersText"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: text
+                  - label: "繁體中文"
+                    name: zh
+                    widget: text
+              - label: "Cover image"
+                name: "image"
+                widget: image
+                required: false
+              - label: "Full description"
+                name: "body"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: markdown
+                  - label: "繁體中文"
+                    name: zh
+                    widget: markdown
+              - label: "Highlights"
+                name: "highlights"
+                widget: list
+                required: false
+                fields:
+                  - label: "Highlight"
+                    name: "text"
+                    widget: object
+                    fields:
+                      - label: "English"
+                        name: en
+                        widget: string
+                        required: true
+                      - label: "繁體中文"
+                        name: zh
+                        widget: string
+                        required: true
+  - name: "leadership"
+    label: "Leadership"
+    files:
+      - name: "leadership-file"
+        label: "Leadership"
+        file: content/leadership.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Rotaract year"
+            name: "rotaractYear"
+            widget: string
+          - label: "Sponsoring Rotary Club"
+            name: "sponsoringClub"
+            widget: string
+          - label: "Available positions"
+            name: "positions"
+            widget: list
+            field: { label: "Position", name: value, widget: string }
+          - label: "Officers"
+            name: "officers"
+            widget: list
+            fields:
+              - label: "Officer name"
+                name: "name"
+                widget: string
+              - label: "Position"
+                name: "position"
+                widget: string
+              - label: "Display order"
+                name: "sortOrder"
+                widget: number
+                required: false
+              - label: "Short biography"
+                name: "bio"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: text
+                  - label: "繁體中文"
+                    name: zh
+                    widget: text
+              - label: "Portrait"
+                name: "photo"
+                widget: image
+                required: false
+  - name: "gallery"
+    label: "Gallery"
+    files:
+      - name: "gallery-file"
+        label: "Gallery"
+        file: content/gallery.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Albums"
+            name: "albums"
+            widget: list
+            fields:
+              - label: "Album ID"
+                name: "id"
+                widget: string
+              - label: "Album title"
+                name: "title"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+                    required: true
+              - label: "Album description"
+                name: "description"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: text
+                  - label: "繁體中文"
+                    name: zh
+                    widget: text
+              - label: "Cover image"
+                name: "coverImage"
+                widget: image
+                required: false
+              - label: "Photos"
+                name: "photos"
+                widget: list
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: image
+                    required: true
+                  - label: "Caption"
+                    name: "caption"
+                    widget: object
+                    fields:
+                      - label: "English"
+                        name: en
+                        widget: string
+                      - label: "繁體中文"
+                        name: zh
+                        widget: string
+                  - label: "Alternative text"
+                    name: "altText"
+                    widget: object
+                    fields:
+                      - label: "English"
+                        name: en
+                        widget: string
+                      - label: "繁體中文"
+                        name: zh
+                        widget: string
+                  - label: "Date"
+                    name: "date"
+                    widget: string
+                    required: false
+  - name: "contact"
+    label: "Contact & Public Links"
+    files:
+      - name: "contact-file"
+        label: "Contact & Public Links"
+        file: content/contact.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Location"
+            name: "location"
+            widget: string
+          - label: "Sponsoring Rotary Club"
+            name: "sponsoringClub"
+            widget: string
+          - label: "Charitable status"
+            name: "charitableStatus"
+            widget: object
+            fields:
+              - label: "Section"
+                name: "section"
+                widget: string
+              - label: "Reference"
+                name: "reference"
+                widget: string
+          - label: "Public contact details"
+            name: "publicContact"
+            widget: object
+            fields:
+              - label: "Email (leave blank if not confirmed)"
+                name: "email"
+                widget: string
+                required: false
+              - label: "Phone (leave blank if not confirmed)"
+                name: "phone"
+                widget: string
+                required: false
+              - label: "Postal address (leave blank if not confirmed)"
+                name: "postalAddress"
+                widget: text
+                required: false
+          - label: "Social links"
+            name: "links"
+            widget: object
+            fields:
+              - label: "Instagram"
+                name: "instagram"
+                widget: string
+              - label: "Facebook"
+                name: "facebook"
+                widget: string
+              - label: "LinkedIn"
+                name: "linkedin"
+                widget: string
+              - label: "Linktree"
+                name: "linktree"
+                widget: string
+          - label: "External forms"
+            name: "externalForms"
+            widget: object
+            fields:
+              - label: "Membership"
+                name: "membership"
+                widget: object
+                fields:
+                  - label: "Form / hub URL"
+                    name: "url"
+                    widget: string
+                  - label: "Provider"
+                    name: "provider"
+                    widget: string
+                  - label: "Form label"
+                    name: "label"
+                    widget: string
+                    required: false
+                  - label: "Direct form URL confirmed"
+                    name: "directFormUrlConfirmed"
+                    widget: boolean
+                    default: false
+              - label: "Donation"
+                name: "donation"
+                widget: object
+                fields:
+                  - label: "Form / hub URL"
+                    name: "url"
+                    widget: string
+                  - label: "Provider"
+                    name: "provider"
+                    widget: string
+                  - label: "Form label"
+                    name: "label"
+                    widget: string
+                    required: false
+                  - label: "Direct form URL confirmed"
+                    name: "directFormUrlConfirmed"
+                    widget: boolean
+                    default: false
+                  - label: "Requires current validity check"
+                    name: "requiresCurrentValidityCheck"
+                    widget: boolean
+                    default: true
+  - name: "membership"
+    label: "Membership"
+    files:
+      - name: "membership-file"
+        label: "Membership"
+        file: content/membership.json
+        fields:
+          - label: "Schema version"
+            name: "schemaVersion"
+            widget: hidden
+            default: 1
+          - label: "Page title"
+            name: "title"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: string
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: string
+                required: true
+          - label: "Introduction"
+            name: "introduction"
+            widget: object
+            fields:
+              - label: "English"
+                name: en
+                widget: text
+                required: true
+              - label: "繁體中文"
+                name: zh
+                widget: text
+                required: true
+          - label: "Application route"
+            name: "application"
+            widget: object
+            fields:
+              - label: "Application URL"
+                name: "url"
+                widget: string
+              - label: "Provider"
+                name: "provider"
+                widget: string
+              - label: "Direct form URL confirmed"
+                name: "directFormUrlConfirmed"
+                widget: boolean
+                default: false
+          - label: "Eligibility"
+            name: "eligibility"
+            widget: object
+            fields:
+              - label: "English"
+                name: "en"
+                widget: list
+                field: { label: "Requirement", name: value, widget: string }
+              - label: "Traditional Chinese"
+                name: "zh"
+                widget: list
+                field: { label: "Requirement", name: value, widget: string }
+          - label: "Benefits"
+            name: "benefits"
+            widget: object
+            fields:
+              - label: "English"
+                name: "en"
+                widget: list
+                field: { label: "Benefit", name: value, widget: string }
+              - label: "Traditional Chinese"
+                name: "zh"
+                widget: list
+                field: { label: "Benefit", name: value, widget: string }
+          - label: "Frequently asked questions"
+            name: "frequentlyAskedQuestions"
+            widget: list
+            fields:
+              - label: "Question"
+                name: "question"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: string
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: string
+                    required: true
+              - label: "Answer"
+                name: "answer"
+                widget: object
+                fields:
+                  - label: "English"
+                    name: en
+                    widget: markdown
+                    required: true
+                  - label: "繁體中文"
+                    name: zh
+                    widget: markdown
+                    required: true
