@@ -97,7 +97,7 @@ function checkJavaScript(filePath) {
   let match;
   let count = 0;
   while ((match = scriptPattern.exec(html)) !== null) {
-    if (/\\bsrc\\s*=/.test(match[1])) continue;
+    if (/\bsrc\s*=/.test(match[1])) continue;
     const source = match[2].trim();
     if (!source) continue;
     count += 1;
