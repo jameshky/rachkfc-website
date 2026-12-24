@@ -177,14 +177,14 @@ async function handleCallback(request, env, allowedOrigin) {
       method: "POST",
       headers: {
         "Accept": "application/json",
-        "Content-Type": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: JSON.stringify({
+      body: new URLSearchParams({
         client_id: env.GITHUB_OAUTH_ID,
         client_secret: env.GITHUB_OAUTH_SECRET,
         code,
         redirect_uri: `${url.origin}/callback`,
-      }),
+      }).toString(),
     });
     if (!tokenResponse.ok) throw new Error("GitHub token exchange failed.");
     const tokenData = await tokenResponse.json();
