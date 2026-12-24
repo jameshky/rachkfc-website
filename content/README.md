@@ -28,3 +28,12 @@ The planned CMS will use a review-before-publish workflow. Content edits should 
 
 ## Adding events and projects
 Add records to the `items` array with bilingual `title`, `summary`, date fields, image path and publication visibility. Do not publish draft records until they have been reviewed.
+
+
+## Admin Dashboard (Phase 2)
+
+The Decap CMS control panel is configured in `admin/`. Each content category has a bilingual editor form. The GitHub-backed editorial workflow stores drafts on branches and requires an administrator to merge the resulting PR into `main` before publication.
+
+For the free Cloudflare OAuth Worker setup and branch-protection instructions, see [Phase 2 Admin Dashboard setup](../docs/phase-2-admin-setup.md).
+
+The `projects.json` item schema uses `partners` as a list of partner names. Content blocks support bilingual headings, body copy, images and captions.
