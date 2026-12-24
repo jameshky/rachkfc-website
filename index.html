@@ -271,6 +271,11 @@
     .header-wheel { width: 44px; height: 44px; object-fit: contain; justify-self: center; opacity: 0; transition: transform .4s ease, opacity .42s ease; }
     body.intro-complete .header-brand, body.intro-complete .header-wheel { opacity: 1; }
     .site-header.scrolled .header-wheel { transform: scale(.88); }
+    /* Portrait layouts omit the duplicated centre wheel; desktop and landscape keep the full three-part header. */
+    @media (orientation: portrait) {
+      .site-header .header-wheel,
+      .intro-wheel-clone { display: none !important; }
+    }
     .header-actions { justify-self: end; display: flex; align-items: center; gap: clamp(14px,2.4vw,34px); }
     .header-social { display: flex; align-items: center; gap: 13px; }
     .header-social a { width: 19px; height: 24px; display: grid; place-items: center; color: rgba(255,255,255,.72); transition: color .25s ease, transform .25s ease; }
@@ -431,8 +436,8 @@
     }
     .button-primary:hover { background: transparent; border-color: var(--magenta-soft); transform: translateY(-3px); }
     .text-link { display: inline-flex; gap: 14px; align-items: center; color: #fff; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
-    .text-link::after { content: "↗"; color: var(--magenta-soft); font-size: 16px; transition: transform .25s; }
-    .text-link:hover::after { transform: translate(3px,-3px); }
+    .text-link::after { content: ""; width: 9px; height: 9px; border-top: 1px solid var(--magenta-soft); border-right: 1px solid var(--magenta-soft); transform: rotate(45deg); transition: transform .25s; }
+    .text-link:hover::after { transform: translate(3px,-3px) rotate(45deg); }
     .hero-side-note {
       position: absolute;
       z-index: 2;
@@ -496,10 +501,13 @@
     }
     .impact-card:hover { transform: translateY(-8px); border-color: rgba(206,40,100,.7); background: linear-gradient(145deg, rgba(206,40,100,.13), rgba(255,255,255,.02)); }
     .impact-number { color: var(--champagne); font-size: 10px; letter-spacing: .18em; }
-    .impact-icon { width: 53px; height: 53px; display: grid; place-items: center; border: 1px solid rgba(201,181,139,.5); border-radius: 50%; color: var(--magenta-soft); font-size: 22px; }
+    .impact-icon { width: 53px; height: 53px; display: grid; place-items: center; border: 1px solid rgba(201,181,139,.5); border-radius: 50%; color: var(--magenta-soft); }
+    .impact-icon .line-icon { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .line-arrow-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
     .impact-card h3 { margin: 25px 0 10px; color: #fff; font-family: var(--serif); font-size: 27px; font-weight: 400; }
     .impact-card p { margin: 0; color: rgba(255,255,255,.58); font-size: 12px; line-height: 1.8; }
-    .impact-card .arrow { position: absolute; bottom: 30px; right: 30px; color: var(--champagne); font-size: 20px; }
+    .impact-card .arrow { position: absolute; bottom: 30px; right: 30px; color: var(--champagne); display: grid; place-items: center; }
+    .impact-card .arrow .line-arrow-icon { width: 17px; height: 17px; }
 
     /* Dedicated landing sections for the three impact pillars; reserved slots can be populated through the future CMS. */
     .pillar-detail { padding: clamp(82px, 10vw, 138px) var(--page-pad); scroll-margin-top: 104px; overflow: hidden; }
@@ -767,7 +775,7 @@
         <h1 data-i18n="hero.title">A Community<br /><span>of Purpose.</span></h1>
         <p class="hero-copy" data-i18n="hero.copy">Connecting people, empowering young leaders and creating positive change through fellowship and service.</p>
         <div class="hero-actions">
-          <a class="button-primary" href="#about" data-cursor="DISCOVER"><span data-i18n="hero.cta">Discover Our Story</span><span aria-hidden="true">↗</span></a>
+          <a class="button-primary" href="#about" data-cursor="DISCOVER"><span data-i18n="hero.cta">Discover Our Story</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></a>
           <a class="text-link" href="#impact" data-cursor="EXPLORE"><span data-i18n="hero.secondary">Explore Our Impact</span></a>
         </div>
       </div>
@@ -786,7 +794,7 @@
           <h2 class="section-title" data-i18n="about.title">Rooted in connection.<br /><em>Driven by service.</em></h2>
           <p class="section-copy" data-i18n="about.copy">A community of young professionals brought together by fellowship, leadership and a shared commitment to service. We create opportunities to connect, learn and contribute to the communities around us.</p>
           <p class="section-copy" data-i18n="about.copy2">Through meaningful projects and lasting relationships, we aim to turn shared ideas into positive action.</p>
-          <a class="about-more" href="#rotary" data-cursor="DISCOVER"><span data-i18n="about.cta">Discover Who We Are</span><span>↗</span></a>
+          <a class="about-more" href="#rotary" data-cursor="DISCOVER"><span data-i18n="about.cta">Discover Who We Are</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></a>
         </div>
       </div>
     </section>
@@ -803,29 +811,29 @@
         <a class="impact-card reveal" href="#people" data-cursor="EXPLORE">
           <div class="impact-number">01 / PEOPLE</div>
           <div>
-            <div class="impact-icon" aria-hidden="true">✳</div>
+            <div class="impact-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.1"/><path d="M5 20c.5-3.4 2.8-5.3 7-5.3s6.5 1.9 7 5.3"/><path d="M19 5v5M16.5 7.5h5"/></svg></div>
             <h3 data-i18n="impact.youth">Youth Development</h3>
             <p data-i18n="impact.youthCopy">Encouraging confidence, leadership and opportunities for the next generation.</p>
           </div>
-          <span class="arrow">↗</span>
+          <span class="arrow"><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></span>
         </a>
         <a class="impact-card reveal" href="#community" data-cursor="EXPLORE">
           <div class="impact-number">02 / COMMUNITY</div>
           <div>
-            <div class="impact-icon" aria-hidden="true">⌂</div>
+            <div class="impact-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M2.8 19c.3-2.7 2-4.2 5.2-4.2 1.6 0 2.8.4 3.8 1.2M12.2 16c.9-.8 2.1-1.2 3.8-1.2 3.2 0 4.9 1.5 5.2 4.2"/></svg></div>
             <h3 data-i18n="impact.community">Community Service</h3>
             <p data-i18n="impact.communityCopy">Building relationships and supporting people through hands-on service.</p>
           </div>
-          <span class="arrow">↗</span>
+          <span class="arrow"><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></span>
         </a>
         <a class="impact-card reveal" href="#future" data-cursor="EXPLORE">
           <div class="impact-number">03 / FUTURE</div>
           <div>
-            <div class="impact-icon" aria-hidden="true">⌁</div>
+            <div class="impact-icon" aria-hidden="true"><svg class="line-icon" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 14c-5.5 0-8-3.2-8-8 5.7 0 8 2.7 8 8Z"/><path d="M12 11c0-4.8 2.2-7.5 8-7.5 0 4.8-2.5 7.5-8 7.5Z"/></svg></div>
             <h3 data-i18n="impact.sustainability">Sustainability & Inclusion</h3>
             <p data-i18n="impact.sustainabilityCopy">Creating more thoughtful, inclusive and sustainable communities.</p>
           </div>
-          <span class="arrow">↗</span>
+          <span class="arrow"><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></span>
         </a>
       </div>
     </section>
@@ -878,7 +886,7 @@
           <div class="section-label" data-i18n="stories.label">04 / STORIES & EVENTS</div>
           <h2 class="section-title" data-i18n="stories.title">Moments that<br /><em>bring us together.</em></h2>
         </div>
-        <a class="about-more" href="#join" data-cursor="EXPLORE"><span data-i18n="stories.cta">Explore Our Activities</span><span>↗</span></a>
+        <a class="about-more" href="#join" data-cursor="EXPLORE"><span data-i18n="stories.cta">Explore Our Activities</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></a>
       </div>
       <div class="story-grid">
         <article class="story-feature reveal">
@@ -890,11 +898,11 @@
         </article>
         <div class="story-side">
           <article class="story-mini reveal">
-            <div class="mini-top"><span data-i18n="stories.mini1Label">NEWS & UPDATES</span><span>↗</span></div>
+            <div class="mini-top"><span data-i18n="stories.mini1Label">NEWS & UPDATES</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></div>
             <div><h3 data-i18n="stories.mini1Title">The latest from RACHKFC</h3><p data-i18n="stories.mini1Copy">Club announcements, highlights and upcoming activities.</p></div>
           </article>
           <article class="story-mini reveal">
-            <div class="mini-top"><span data-i18n="stories.mini2Label">PROJECT JOURNAL</span><span>↗</span></div>
+            <div class="mini-top"><span data-i18n="stories.mini2Label">PROJECT JOURNAL</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></div>
             <div><h3 data-i18n="stories.mini2Title">Stories behind the service</h3><p data-i18n="stories.mini2Copy">A closer look at the people, partners and purpose behind our projects.</p></div>
           </article>
         </div>
@@ -908,7 +916,7 @@
           <div class="section-label" data-i18n="rotary.label">05 / OUR ROTARY CONNECTION</div>
           <h2 class="section-title" data-i18n="rotary.title">Connected by service.<br /><em>Inspired by fellowship.</em></h2>
           <p class="section-copy" data-i18n="rotary.copy">Rotaract brings people together to take action, exchange ideas and develop leadership through service. Our connection with Rotary opens doors to a wider community of people committed to making a positive difference.</p>
-          <a class="about-more" href="#join" data-cursor="DISCOVER"><span data-i18n="rotary.cta">Be Part of the Connection</span><span>↗</span></a>
+          <a class="about-more" href="#join" data-cursor="DISCOVER"><span data-i18n="rotary.cta">Be Part of the Connection</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></a>
         </div>
       </div>
     </section>
@@ -918,7 +926,7 @@
         <div class="section-label" data-i18n="join.label">06 / GET INVOLVED</div>
         <h2 class="section-title" data-i18n="join.title">Your next connection<br /><em>could create impact.</em></h2>
         <p data-i18n="join.copy">Whether you are interested in joining, volunteering or exploring a partnership, we would love to connect with you.</p>
-        <a class="button-primary" href="contact.html" data-cursor="CONTACT"><span data-i18n="join.cta">Connect With Us</span><span>↗</span></a>
+        <a class="button-primary" href="contact.html" data-cursor="CONTACT"><span data-i18n="join.cta">Connect With Us</span><svg class="line-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M8 5h11v11"/></svg></a>
       </div>
     </section>
   </main>
