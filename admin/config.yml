@@ -52,10 +52,7 @@ collections:
               - label: "Supported languages"
                 name: "supportedLanguages"
                 widget: list
-                fields:
-                  - label: "Language code"
-                    name: "code"
-                    widget: string
+                field: { label: "Language code", name: value, widget: string }
           - label: "Homepage translations"
             name: "translations"
             widget: object
@@ -888,15 +885,10 @@ collections:
                     widget: text
                     required: true
               - label: "Partners"
-                name: "partnersText"
-                widget: object
-                fields:
-                  - label: "English"
-                    name: en
-                    widget: text
-                  - label: "繁體中文"
-                    name: zh
-                    widget: text
+                name: "partners"
+                widget: list
+                required: false
+                field: { label: "Partner name", name: value, widget: string }
               - label: "Cover image"
                 name: "image"
                 widget: image
