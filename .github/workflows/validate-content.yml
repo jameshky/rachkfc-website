@@ -1,0 +1,26 @@
+name: Validate website content and CMS
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [phase-1-content-model]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate content and configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate structured content and JavaScript
+        run: node scripts/validate-content.mjs
+      - name: Parse CMS YAML configuration
+        run: ruby -e "require 'yaml'; YAML.load_file('admin/config.yml')"
