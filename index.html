@@ -728,8 +728,8 @@
     <img class="intro-wheel-clone" id="introWheelClone" alt="" aria-hidden="true" />
     <div class="intro-motto" id="introMotto">
       <p class="eyebrow" data-i18n="intro.eyebrow">ROTARACT CLUB OF HONG KONG FINANCIAL CENTRE</p>
-      <h1>Turning Connections<br />Into Impact.</h1>
-      <p class="motto-zh" data-i18n="intro.mottoZh">連結青年力量，創造社區影響</p>
+      <h1 aria-label="Turning Connections Into Impact"><span id="introMottoLine1">Turning Connections</span><br /><span id="introMottoLine2">Into Impact.</span></h1>
+      <p class="motto-zh" id="introMottoChinese" data-i18n="intro.mottoZh">連結青年力量，創造社區影響</p>
     </div>
   </div>
 
@@ -1099,17 +1099,34 @@
       try {
         const paths = [
           './content/site.json',
+          './content/annual-motto.json',
           './content/people.json',
           './content/community.json',
           './content/future.json'
         ];
         const responses = await Promise.all(paths.map((path) => fetch(path, { cache: 'no-store' })));
         if (responses.some((response) => !response.ok)) throw new Error('One or more content files could not be loaded.');
-        const [siteData, peopleData, communityData, futureData] = await Promise.all(responses.map((response) => response.json()));
+        const [siteData, annualMottoData, peopleData, communityData, futureData] = await Promise.all(responses.map((response) => response.json()));
 
         ['en', 'zh'].forEach((lang) => {
           Object.assign(TRANSLATIONS[lang], siteData.translations?.[lang] || {});
         });
+        const annualMotto = annualMottoData?.motto || {};
+        const englishMotto = String(annualMotto.en || '').trim();
+        if (englishMotto) {
+          const words = englishMotto.split(/\\s+/);
+          const midpoint = Math.ceil(words.length / 2);
+          const firstLine = document.getElementById('introMottoLine1');
+          const secondLine = document.getElementById('introMottoLine2');
+          if (firstLine) firstLine.textContent = words.slice(0, midpoint).join(' ');
+          if (secondLine) secondLine.textContent = words.slice(midpoint).join(' ');
+          const title = document.querySelector('#introMotto h1');
+          if (title) title.setAttribute('aria-label', englishMotto);
+        }
+        const chineseMotto = String(annualMotto.zh || '').trim();
+        const chineseMottoElement = document.getElementById('introMottoChinese');
+        if (chineseMottoElement && chineseMotto) chineseMottoElement.textContent = chineseMotto;
+
         const pillarData = { people: peopleData, community: communityData, future: futureData };
         Object.entries(pillarData).forEach(([slug, item]) => {
           if (!item) return;
