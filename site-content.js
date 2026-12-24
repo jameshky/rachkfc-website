@@ -11,9 +11,8 @@ window.RACHKFC_SITE_CONTENT = {
   links: {
     linktree: "https://linktr.ee/rachkfc",
     instagram: "https://www.instagram.com/rachkfc/",
-    linkedin: "https://hk.linkedin.com/company/rotaracthkfc",
-    // The Facebook button is listed on Linktree, but the public preview does not expose its direct destination.
-    facebook: "https://linktr.ee/rachkfc",
+    linkedin: "https://www.linkedin.com/company/rotaracthkfc/posts/",
+    facebook: "https://www.facebook.com/rotaracthkfc/",
     // Linktree exposes the form names, not their direct destination URLs.
     membership: "https://linktr.ee/rachkfc",
     donation: "https://linktr.ee/rachkfc"
