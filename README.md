@@ -30,3 +30,8 @@ The project is static and can be hosted on GitHub Pages from the repository root
 - Browser tab icon uses the Rotary Wheel.
 - The People, Community and Future impact cards scroll to their own dedicated content sections. Their content areas are reserved for later updates through the planned CMS.
 - The opening lock-up uses spacing measured against the supplied horizontal Club logo so the Rotary Wheel sits at the upper-right of the wordmark.
+
+
+## Responsive interface notes
+- The duplicated centre Rotary Wheel is hidden in portrait orientation and remains visible on desktop and landscape layouts.
+- Decorative symbols in the impact and contact cards have been replaced with matching line-style SVG icons.
