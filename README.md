@@ -1,2 +1,25 @@
-# rachkfc-website
-Official Website of Rotaract Club of Hong Kong Financial Centre
+# RACHKFC Official Website
+
+Static bilingual website for the Rotaract Club of Hong Kong Financial Centre.
+
+## Files
+- `index.html` — homepage, opening animation, navigation and site sections.
+- `contact.html` — dedicated bilingual contact page, membership enquiries, partnership enquiries, donation information and social channels.
+- `site-content.js` — shared editable annual motto and official links.
+
+## Preview locally
+Keep all three files in the same folder and open `index.html` in a browser. The homepage and contact page link to each other.
+
+## Updating public links
+Edit `site-content.js` and update the `links` values. Current verified destinations:
+- Instagram: `https://www.instagram.com/rachkfc/`
+- LinkedIn: `https://hk.linkedin.com/company/rotaracthkfc`
+- Linktree hub: `https://linktr.ee/rachkfc`
+
+The Linktree profile currently lists `RACHKFC Membership Form` and `RACHKFC 2025 Donation Form`, but its public page preview does not show their individual destination URLs. The corresponding buttons temporarily open the official Linktree. The donation form is labelled 2025 and should be confirmed with the Club before it is promoted as current. The direct Facebook page URL also needs to be confirmed; its button temporarily opens Linktree.
+
+## Updating annual content
+Edit `annualYear` and `annualMotto` in `site-content.js` when the new Rotaract year is confirmed.
+
+## Hosting
+The project is static and can be hosted on GitHub Pages from the repository root. No server-side form handling or authenticated content-management backend is connected yet.
