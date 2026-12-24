@@ -93,7 +93,7 @@ if (membership) {
 
 function checkJavaScript(filePath) {
   const html = readFileSync(join(root, filePath), "utf8");
-  const scriptPattern = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi;
+  const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
   let match;
   let count = 0;
   while ((match = scriptPattern.exec(html)) !== null) {
