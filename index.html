@@ -1114,7 +1114,7 @@
         const annualMotto = annualMottoData?.motto || {};
         const englishMotto = String(annualMotto.en || '').trim();
         if (englishMotto) {
-          const words = englishMotto.split(/\\s+/);
+          const words = englishMotto.split(/\s+/);
           const midpoint = Math.ceil(words.length / 2);
           const firstLine = document.getElementById('introMottoLine1');
           const secondLine = document.getElementById('introMottoLine2');
