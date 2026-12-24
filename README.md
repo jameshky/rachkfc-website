@@ -23,3 +23,10 @@ Edit `annualYear` and `annualMotto` in `site-content.js` when the new Rotaract y
 
 ## Hosting
 The project is static and can be hosted on GitHub Pages from the repository root. No server-side form handling or authenticated content-management backend is connected yet.
+
+
+## Homepage updates
+- Top-bar icons link directly to the Club's Instagram, Facebook and LinkedIn pages.
+- Browser tab icon uses the Rotary Wheel.
+- The People, Community and Future impact cards scroll to their own dedicated content sections. Their content areas are reserved for later updates through the planned CMS.
+- The opening lock-up uses spacing measured against the supplied horizontal Club logo so the Rotary Wheel sits at the upper-right of the wordmark.
