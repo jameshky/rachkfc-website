@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "en": "Become a Member",
+    "zh": "加入我們"
+  },
+  "introduction": {
+    "en": "Interested in joining RACHKFC? Connect with the Club through its official membership application route.",
+    "zh": "有興趣加入 RACHKFC？歡迎透過社團官方會員申請渠道與我們聯繫。"
+  },
+  "application": {
+    "url": "https://linktr.ee/rachkfc",
+    "provider": "Linktree",
+    "directFormUrlConfirmed": false
+  },
+  "eligibility": {
+    "en": [],
+    "zh": []
+  },
+  "benefits": {
+    "en": [],
+    "zh": []
+  },
+  "frequentlyAskedQuestions": []
+}

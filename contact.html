@@ -112,9 +112,9 @@
 <section class="section info">
   <div><div class="label" data-i18n="aboutLabel">03 / ABOUT THE CLUB</div><h2 data-i18n="aboutTitle">A community shaped<br><em>by service and fellowship.</em></h2><p data-i18n="aboutCopy">The Rotaract Club of Hong Kong Financial Centre is a community-based Rotaract Club sponsored by the Rotary Club of Hong Kong Financial Centre. The Club was chartered in 2017 and is established for charitable purposes.</p></div>
   <div class="info-panel">
-    <div class="info-row"><span data-i18n="sponsor">Sponsoring Club</span><span>Rotary Club of Hong Kong Financial Centre</span></div>
-    <div class="info-row"><span data-i18n="location">Location</span><span>Hong Kong</span></div>
-    <div class="info-row"><span data-i18n="charity">Charitable status</span><span data-i18n="charityValue">Section 88 · IR Ref. 91/19650</span></div>
+    <div class="info-row"><span data-i18n="sponsor">Sponsoring Club</span><span data-content-field="sponsoringClub">Rotary Club of Hong Kong Financial Centre</span></div>
+    <div class="info-row"><span data-i18n="location">Location</span><span data-content-field="location">Hong Kong</span></div>
+    <div class="info-row"><span data-i18n="charity">Charitable status</span><span data-i18n="charityValue" data-content-field="charitableStatus">Section 88 · IR Ref. 91/19650</span></div>
     <div class="info-row"><span data-i18n="motto">Club motto</span><span>We Serve, We Learn, We Lead</span></div>
   </div>
 </section>
@@ -129,8 +129,48 @@ zh:{menu:'選單',home:'首頁',about:'關於我們',impact:'服務成果',stori
 };
 function setLang(lang){document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[lang][k]!==undefined)el.innerHTML=T[lang][k]});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang))}
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+async function loadContactContent(){
+  try{
+    const [contactResponse,membershipResponse]=await Promise.all([
+      fetch('./content/contact.json',{cache:'no-store'}),
+      fetch('./content/membership.json',{cache:'no-store'})
+    ]);
+    if(!contactResponse.ok||!membershipResponse.ok)throw new Error('Contact content is unavailable.');
+    const [contact,membership]=await Promise.all([contactResponse.json(),membershipResponse.json()]);
+    const links={
+      ...(contact.links||{}),
+      membership:contact.externalForms?.membership?.url||membership.application?.url||C.links?.membership,
+      donation:contact.externalForms?.donation?.url||C.links?.donation
+    };
+    document.querySelectorAll('[data-link]').forEach(a=>{const key=a.dataset.link;if(links[key])a.href=links[key]});
+    const charityStatus=contact.charitableStatus;
+    const fieldValues={
+      sponsoringClub:contact.sponsoringClub,
+      location:contact.location,
+      charitableStatus:charityStatus?[
+        charityStatus.section,
+        charityStatus.reference?'IR Ref. '+charityStatus.reference:''
+      ].filter(Boolean).join(' · '):''
+    };
+    document.querySelectorAll('[data-content-field]').forEach(el=>{
+      const value=fieldValues[el.dataset.contentField];
+      if(value!==undefined&&value!==null&&String(value).trim())el.textContent=String(value);
+    });
+    if(membership.title){
+      ['en','zh'].forEach(lang=>{
+        if(membership.title[lang])T[lang].memberTitle=membership.title[lang];
+        if(membership.introduction?.[lang])T[lang].memberCopy=membership.introduction[lang];
+      });
+      setLang(document.documentElement.lang==='zh-Hant'?'zh':'en');
+    }
+    document.documentElement.dataset.contactContentSource='json';
+  }catch(error){
+    document.documentElement.dataset.contactContentSource='embedded-fallback';
+    console.info('RACHKFC contact JSON not loaded; using bundled fallback copy.',error);
+  }
+}
 const overlay=document.getElementById('overlay');document.getElementById('menuOpen').addEventListener('click',()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false')});document.getElementById('menuClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});overlay.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
-document.getElementById('year').textContent=new Date().getFullYear();setLang('en');
+document.getElementById('year').textContent=new Date().getFullYear();setLang('en');loadContactContent();
 </script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+name = "rachkfc-decap-oauth"
+main = "worker.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://jameshky.github.io"
+ALLOWED_GITHUB_USERS = "jameshky"
+
+[secrets]
+required = ["GITHUB_OAUTH_ID", "GITHUB_OAUTH_SECRET"]

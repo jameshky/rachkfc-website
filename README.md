@@ -40,3 +40,22 @@ The project is static and can be hosted on GitHub Pages from the repository root
 ## Phone header alignment
 - On portrait phones, the full Club wordmark is pinned to the left edge and social icons, language selector and menu are pinned to the right edge, leaving the centre intentionally empty.
 - The independent centre Rotary Wheel remains visible on desktop and landscape layouts, and is hidden on portrait layouts.
+
+
+## Structured content model (Phase 1)
+- The editable bilingual content model lives in `content/`.
+- Homepage translations and the People / Community / Future sections are loaded from JSON on the hosted site.
+- The existing inline bilingual dictionary remains as an offline fallback for the standalone HTML preview.
+- Events, Projects, Leadership, Gallery, Contact and Membership now have defined JSON data files ready for the Admin Dashboard.
+- Content will be submitted for review before it is merged to `main` and published by GitHub Pages.
+
+
+## Admin Dashboard (Phase 2)
+
+- CMS panel: `/admin/` (available after the Phase 1 + Phase 2 PR is merged and authentication is configured).
+- Content editor: Decap CMS 3.20.0 with bilingual fields and editorial workflow.
+- Authentication: self-hosted Cloudflare Worker OAuth proxy; no Decap Turbo subscription.
+- Roles: repository owner is administrator; explicitly allowlisted GitHub accounts without original-repository write access submit content through Open Authoring.
+- Publication: a draft is reviewed in a GitHub Pull Request and becomes public only after the administrator merges it into `main`.
+
+See [Phase 2 Admin Dashboard setup](docs/phase-2-admin-setup.md) for the free setup steps. The Cloudflare Worker is source-only until the Club owner deploys it and creates the OAuth app; no credentials are stored in this repository.

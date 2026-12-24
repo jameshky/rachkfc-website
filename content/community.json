@@ -1,0 +1,17 @@
+{
+  "id": "community",
+  "sortOrder": 2,
+  "label": {
+    "en": "03.2 / COMMUNITY",
+    "zh": "03.2 / 社區"
+  },
+  "title": {
+    "en": "Community",
+    "zh": "社區"
+  },
+  "summary": {
+    "en": "Working alongside local communities through practical service, meaningful partnerships and shared action.",
+    "zh": "透過實際服務、有意義的合作及共同參與，與社區同行。"
+  },
+  "contentBlocks": []
+}
