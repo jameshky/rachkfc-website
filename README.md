@@ -40,3 +40,11 @@ The project is static and can be hosted on GitHub Pages from the repository root
 ## Phone header alignment
 - On portrait phones, the full Club wordmark is pinned to the left edge and social icons, language selector and menu are pinned to the right edge, leaving the centre intentionally empty.
 - The independent centre Rotary Wheel remains visible on desktop and landscape layouts, and is hidden on portrait layouts.
+
+
+## Structured content model (Phase 1)
+- The editable bilingual content model lives in `content/`.
+- Homepage translations and the People / Community / Future sections are loaded from JSON on the hosted site.
+- The existing inline bilingual dictionary remains as an offline fallback for the standalone HTML preview.
+- Events, Projects, Leadership, Gallery, Contact and Membership now have defined JSON data files ready for the Admin Dashboard.
+- Content will be submitted for review before it is merged to `main` and published by GitHub Pages.
