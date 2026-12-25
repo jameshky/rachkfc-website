@@ -99,11 +99,19 @@
         const location = localize(item.location, lang);
         if (location) body.appendChild(make("p", "cms-card-detail", location));
         if (item.registrationUrl) {
-          const link = make("a", "cms-card-link", lang === "zh" ? "活動詳情" : "Event details");
-          link.href = String(item.registrationUrl);
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          body.appendChild(link);
+          const destination = String(item.registrationUrl).trim();
+          try {
+            const parsedUrl = new URL(destination, window.location.href);
+            if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") {
+              const link = make("a", "cms-card-link", lang === "zh" ? "活動詳情" : "Event details");
+              link.href = parsedUrl.href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              body.appendChild(link);
+            }
+          } catch (error) {
+            // Ignore malformed registration URLs supplied through the CMS.
+          }
         }
         card.appendChild(body);
         return card;
