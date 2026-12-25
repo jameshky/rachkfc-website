@@ -46,7 +46,8 @@ The project is static and can be hosted on GitHub Pages from the repository root
 - The editable bilingual content model lives in `content/`.
 - Homepage translations and the People / Community / Future sections are loaded from JSON on the hosted site.
 - The existing inline bilingual dictionary remains as an offline fallback for the standalone HTML preview.
-- Events, Projects, Leadership, Gallery, Contact and Membership now have defined JSON data files ready for the Admin Dashboard.
+- Events, Projects, Leadership, Gallery, Contact and Membership have defined JSON data files managed through the Admin Dashboard.
+- Public homepage rendering reads Events, Projects, Leadership and Gallery from their JSON collections. Events and Projects appear only when their visibility is set to `published`; unpublished records remain out of the public site.
 - Content will be submitted for review before it is merged to `main` and published by GitHub Pages.
 
 
