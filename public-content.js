@@ -79,6 +79,8 @@
       return firstUpcoming ? first - second : second - first;
     });
 
+    const label = byId("publicEventsLabel");
+    if (label) label.textContent = lang === "zh" ? "最新消息 / 活動" : "UPDATES / EVENTS";
     fillFeed("publicEventsGrid", "publicEvents", "publicEventsTitle",
       lang === "zh" ? "最新活動" : "Events & Activities", items, (item) => {
         const card = make("article", "cms-card");
@@ -113,6 +115,8 @@
     const items = raw.filter((item) => item && item.visibility === "published");
     items.sort((a, b) => String(b.startDate || "").localeCompare(String(a.startDate || "")));
 
+    const label = byId("publicProjectsLabel");
+    if (label) label.textContent = lang === "zh" ? "服務 / 影響" : "SERVICE / IMPACT";
     fillFeed("publicProjectsGrid", "publicProjects", "publicProjectsTitle",
       lang === "zh" ? "服務項目" : "Service Projects", items, (item) => {
         const card = make("article", "cms-card");
@@ -146,16 +150,18 @@
     grid.replaceChildren();
     showSection("publicLeadership", officers.length > 0);
     const year = String(collections?.leadership?.rotaractYear || "").trim();
+    const label = byId("publicLeadershipLabel");
+    if (label) label.textContent = lang === "zh" ? "社團 / 幹事團隊" : "CLUB / LEADERSHIP";
     const title = byId("publicLeadershipTitle");
     if (title) title.textContent = lang === "zh" ? "社團幹事團隊" : "Club Leadership";
     const note = byId("publicLeadershipNote");
-    if (note) note.textContent = year ? (lang === "zh" ? year + 年度幹事團隊 : year + " Leadership Team") : "";
+    if (note) note.textContent = year ? (lang === "zh" ? year + " 年度幹事團隊" : year + " Leadership Team") : "";
     officers.forEach((officer) => {
       const card = make("article", "cms-person-card");
       if (officer.photo) {
         appendImage(card, officer.photo, String(officer.name || ""), "cms-person-photo");
       } else {
-        card.appendChild(make("div", "cms-person-photo cms-person-photo-empty", "R"));
+        card.appendChild(make("div", "cms-person-photo cms-person-photo-empty", String(officer.name || "R").trim().charAt(0).toUpperCase()));
       }
       const body = make("div", "cms-person-body");
       body.appendChild(make("div", "cms-card-kicker", String(officer.position || "")));
@@ -173,6 +179,8 @@
     if (!grid) return;
     grid.replaceChildren();
     showSection("publicGallery", albums.length > 0);
+    const label = byId("publicGalleryLabel");
+    if (label) label.textContent = lang === "zh" ? "社團 / 活動相簿" : "MOMENTS / GALLERY";
     const title = byId("publicGalleryTitle");
     if (title) title.textContent = lang === "zh" ? "活動相簿" : "Club Gallery";
     albums.forEach((album) => {
