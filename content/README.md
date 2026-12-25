@@ -26,8 +26,15 @@ The planned CMS will use a review-before-publish workflow. Content edits should 
 - Add only images the Club has permission to publish.
 - Keep the data as valid JSON. Preserve the existing property names unless the CMS schema and frontend are updated together.
 
+## Public display and publication rules
+- Events and Projects are displayed on the homepage only when each record has `visibility: "published"`.
+- Records marked `draft` remain stored in GitHub but are never rendered on the public homepage.
+- Leadership officers are displayed from `leadership.json` in `sortOrder`; add only confirmed names, positions, biographies and portraits.
+- Gallery albums and their photos are rendered from `gallery.json`; upload only photographs the Club has permission to publish.
+- Empty collections are hidden from the public homepage. The site does not fabricate placeholder event, project, officer or gallery content.
+
 ## Adding events and projects
-Add records to the `items` array with bilingual `title`, `summary`, date fields, image path and publication visibility. Do not publish draft records until they have been reviewed.
+Add records to the `items` array with bilingual `title`, `summary`, date fields, image path and publication visibility. Keep new records as `draft` until reviewed and ready to publish.
 
 
 ## Admin Dashboard (Phase 2)

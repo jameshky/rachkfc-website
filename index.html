@@ -575,6 +575,46 @@
     .story-mini h3 { margin: 20px 0 8px; font-family: var(--serif); font-weight: 400; font-size: 27px; }
     .story-mini p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
+    .cms-feed-block, .cms-public-section { display: none; }
+    .cms-feed-block.is-visible, .cms-public-section.is-visible { display: block; }
+    .cms-feed-block { margin-top: clamp(42px, 6vw, 76px); }
+    .cms-feed-heading { margin-bottom: 22px; }
+    .cms-feed-heading .section-label, .cms-section-heading .section-label { margin-bottom: 12px; }
+    .cms-feed-title { margin: 0; color: var(--navy); font: 400 clamp(30px, 3.5vw, 44px)/1.08 var(--serif); letter-spacing: -.025em; }
+    .cms-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .cms-card, .cms-album-card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid rgba(23,35,51,.1); }
+    .cms-card-image, .cms-person-photo, .cms-album-cover, .cms-gallery-photo-frame { position: relative; overflow: hidden; background: linear-gradient(135deg, #263d52, #101c2c); }
+    .cms-card-image { aspect-ratio: 16 / 10; }
+    .cms-card-image img, .cms-person-photo img, .cms-album-cover img, .cms-gallery-photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cms-card-body { padding: 23px 24px 25px; }
+    .cms-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 14px; }
+    .cms-card-kicker { color: var(--magenta); font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .cms-card-date, .cms-card-detail { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+    .cms-card-title { margin: 0 0 10px; color: var(--navy); font: 400 26px/1.12 var(--serif); }
+    .cms-card-copy { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; white-space: pre-line; }
+    .cms-card-detail { margin: 13px 0 0; }
+    .cms-card-link { display: inline-flex; margin-top: 18px; color: var(--navy); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--magenta); padding-bottom: 5px; }
+    .cms-card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .cms-card-tag { padding: 5px 8px; border: 1px solid rgba(23,35,51,.13); color: var(--muted); font-size: 9px; letter-spacing: .05em; }
+    .cms-leadership-section { background: var(--navy); color: #fff; }
+    .cms-section-heading { max-width: 1440px; margin: 0 auto 34px; }
+    .cms-section-heading .section-title { margin-bottom: 0; color: inherit; }
+    .cms-leadership-section .section-label { color: var(--champagne); }
+    .cms-leadership-section .cms-person-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1440px; margin: 0 auto; }
+    .cms-person-card { min-width: 0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); }
+    .cms-person-photo { aspect-ratio: 4 / 4.5; }
+    .cms-person-photo-empty { display: grid; place-items: center; color: rgba(255,255,255,.3); font: 400 84px/1 var(--serif); }
+    .cms-person-body { padding: 18px; }
+    .cms-person-name { margin: 9px 0; color: #fff; font: 400 24px/1.12 var(--serif); }
+    .cms-person-body .cms-card-copy { color: rgba(255,255,255,.66); }
+    .cms-leadership-note { margin: 12px 0 0; color: rgba(255,255,255,.58); font-size: 11px; letter-spacing: .12em; }
+    .cms-gallery-section { background: #ebe8e0; }
+    .cms-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 1440px; margin: 0 auto; }
+    .cms-album-body { padding: 20px 22px 12px; }
+    .cms-gallery-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 0 22px 22px; }
+    .cms-gallery-photo { min-width: 0; margin: 0; }
+    .cms-gallery-photo-frame { aspect-ratio: 1; }
+    .cms-gallery-photo figcaption { margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.5; }
     .rotary-section { background: #ebe8e0; }
     .rotary-grid { display: grid; grid-template-columns: .75fr 1.25fr; align-items: center; gap: clamp(45px,8vw,125px); }
     .rotary-mark-panel { min-height: 340px; display: grid; place-items: center; background: #fff; position: relative; overflow: hidden; }
@@ -653,6 +693,9 @@
       .impact-header, .stories-heading { align-items: start; flex-direction: column; }
       .impact-grid { grid-template-columns: repeat(2,1fr); }
       .impact-card:last-child { grid-column: span 2; min-height: 250px; }
+      .cms-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cms-leadership-section .cms-person-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cms-gallery-grid { grid-template-columns: 1fr; }
       .rotary-grid { grid-template-columns: 1fr; }
       .rotary-mark-panel { min-height: 250px; }
       .rotary-mark-panel img { width: 165px; height: 165px; }
@@ -694,6 +737,11 @@
       .about-photo { aspect-ratio: 1.2; }
       .impact-grid { grid-template-columns: 1fr; }
       .impact-card, .impact-card:last-child { grid-column: auto; min-height: 235px; }
+      .cms-card-grid { grid-template-columns: 1fr; }
+      .cms-leadership-section .cms-person-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cms-person-body { padding: 14px; }
+      .cms-person-name { font-size: 20px; }
+      .cms-gallery-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .story-grid { grid-template-columns: 1fr; }
       .story-feature { min-height: 360px; }
       .story-side { grid-template-rows: auto auto; }
@@ -924,6 +972,37 @@
           </article>
         </div>
       </div>
+      <div id="publicEvents" class="cms-feed-block">
+        <div class="cms-feed-heading">
+          <div class="section-label" id="publicEventsLabel">UPDATES / EVENTS</div>
+          <h3 class="cms-feed-title" id="publicEventsTitle">Events & Activities</h3>
+        </div>
+        <div class="cms-card-grid" id="publicEventsGrid"></div>
+      </div>
+      <div id="publicProjects" class="cms-feed-block">
+        <div class="cms-feed-heading">
+          <div class="section-label" id="publicProjectsLabel">SERVICE / IMPACT</div>
+          <h3 class="cms-feed-title" id="publicProjectsTitle">Service Projects</h3>
+        </div>
+        <div class="cms-card-grid" id="publicProjectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section cms-public-section cms-leadership-section" id="publicLeadership" aria-labelledby="publicLeadershipTitle">
+      <div class="cms-section-heading">
+        <div class="section-label" id="publicLeadershipLabel">CLUB / LEADERSHIP</div>
+        <h2 class="section-title" id="publicLeadershipTitle">Club Leadership</h2>
+        <p class="cms-leadership-note" id="publicLeadershipNote"></p>
+      </div>
+      <div class="cms-person-grid" id="publicLeadershipGrid"></div>
+    </section>
+
+    <section class="section cms-public-section cms-gallery-section" id="publicGallery" aria-labelledby="publicGalleryTitle">
+      <div class="cms-section-heading">
+        <div class="section-label" id="publicGalleryLabel">MOMENTS / GALLERY</div>
+        <h2 class="section-title" id="publicGalleryTitle">Club Gallery</h2>
+      </div>
+      <div class="cms-gallery-grid" id="publicGalleryGrid"></div>
     </section>
 
     <section class="section rotary-section" id="rotary">
@@ -978,6 +1057,7 @@
     </div>
   </footer>
 
+  <script src="public-content.js"></script>
   <script>
     // ---------------- CLUB ASSETS ----------------
     // The following image data is embedded so this prototype works as one HTML file.
@@ -1091,6 +1171,7 @@
         if (value !== undefined) el.innerHTML = value;
       });
       document.querySelectorAll('[data-lang]').forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === lang));
+      window.RACHKFC_PUBLIC_CONTENT?.render(lang);
     }
     // ---------------- EDITABLE CONTENT DATA ----------------
     // JSON in /content is the CMS source of truth. The inline translations above remain
@@ -1262,6 +1343,7 @@
     document.getElementById('yearNow').textContent = new Date().getFullYear();
     setLanguage('en');
     loadEditableContent();
+    window.RACHKFC_PUBLIC_CONTENT?.load();
   </script>
 </body>
 </html>

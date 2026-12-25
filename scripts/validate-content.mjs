@@ -110,6 +110,14 @@ function checkJavaScript(filePath) {
 checkJavaScript("index.html");
 checkJavaScript("contact.html");
 
+const publicContentCheck = spawnSync(process.execPath, ["--check", "public-content.js"], {
+  encoding: "utf8",
+});
+if (publicContentCheck.status !== 0) fail(`Public CMS collection renderer syntax error: ${publicContentCheck.stderr || publicContentCheck.stdout}`);
+
+const homepage = readFileSync(join(root, "index.html"), "utf8");
+if (!homepage.includes('src="public-content.js"')) fail("Homepage is missing the public CMS collection renderer.");
+
 const workerCheck = spawnSync(process.execPath, ["--check", "cloudflare/decap-oauth/worker.js"], {
   encoding: "utf8",
 });
@@ -138,5 +146,5 @@ for (const expected of [
 if (process.exitCode) {
   console.error("Content validation failed.");
 } else {
-  console.log(`✓ Validated ${jsonFiles.length} content JSON files, bilingual copy, CMS collections and JavaScript syntax.`);
+  console.log(`✓ Validated ${jsonFiles.length} content JSON files, bilingual copy, CMS collections and JavaScript syntax, including the public CMS collection renderer.`);
 }
