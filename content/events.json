@@ -1,4 +1,26 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "visibility": "draft",
+      "id": "cms-workflow-test-20261225",
+      "startDate": "2026-12-25",
+      "title": {
+        "en": "CMS Workflow Test — Do Not Publish",
+        "zh": "CMS 流程測試 — 請勿公開"
+      },
+      "summary": {
+        "en": "Temporary test record to verify the CMS draft and review workflow. This is not a real club event.",
+        "zh": "此紀錄只用於測試 CMS 草稿及審核流程，並非真實會所活動。"
+      },
+      "location": {
+        "en": " ",
+        "zh": " "
+      },
+      "body": {
+        "en": " NA",
+        "zh": " NA"
+      }
+    }
+  ]
 }
