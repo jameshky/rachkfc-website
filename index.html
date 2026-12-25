@@ -734,7 +734,15 @@
       .about-photo { aspect-ratio: 1.2; }
       .impact-grid { grid-template-columns: 1fr; }
       .impact-card, .impact-card:last-child { grid-column: auto; min-height: 235px; }
-      .story-grid { grid-template-columns: 1fr; }
+      .cms-card-grid { grid-template-columns: 1fr; }
+      .cms-leadership-section .cms-person-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .cms-person-body { padding: 14px; }
+      .cms-person-name { font-size: 20px; }
+      .cms-gallery-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .story-grid { grid-template-columns: 1fr; }
+      .cms-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cms-leadership-section .cms-person-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cms-gallery-grid { grid-template-columns: 1fr; }
       .story-feature { min-height: 360px; }
       .story-side { grid-template-rows: auto auto; }
       .story-mini { min-height: 190px; }
