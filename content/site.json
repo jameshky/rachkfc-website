@@ -78,8 +78,8 @@
       "activities.title": "The moments<br /><em>we share.</em>",
       "activities.copy": "A look back at the people, projects and moments that bring our club together.",
       "activities.empty": "Our activity albums are being prepared. Please check back soon.",
-      "activities.swipe": "SCROLL TO EXPLORE PHOTOS",
-      "activities.instagram": "VIEW INSTAGRAM POST",
+      "activities.swipe": "SWIPE TO EXPLORE PHOTOS",
+      "activities.instagram": "VIEW ON INSTAGRAM",
       "activities.photosMissing": "Photo album coming soon."
     },
     "zh": {
@@ -148,7 +148,7 @@
       "activities.copy": "回顧凝聚社團的每個人物、服務項目及珍貴時刻。",
       "activities.empty": "活動相簿正在整理中，敬請期待。",
       "activities.swipe": "左右滑動瀏覽照片",
-      "activities.instagram": "查看 Instagram 貼文",
+      "activities.instagram": "在 Instagram 查看",
       "activities.photosMissing": "活動相簿即將推出。"
     }
   },
