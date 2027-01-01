@@ -1169,7 +1169,9 @@
         const raw = String(value || '').trim();
         if (!raw) return '';
         try {
-          const parsed = new URL(raw, window.location.href);
+          // CMS stores media URLs as /uploads/...; resolve them under the repo path on GitHub Pages.
+          const siteRelativePath = raw.startsWith('/uploads/') ? '.' + raw : raw;
+          const parsed = new URL(siteRelativePath, window.location.href);
           if (!['https:', 'http:'].includes(parsed.protocol)) return '';
           if (parsed.protocol !== 'https:' && parsed.origin !== window.location.origin) return '';
           return parsed.href;
@@ -1210,12 +1212,6 @@
         headingGroup.append(metaElement, heading);
         header.appendChild(headingGroup);
         card.appendChild(header);
-        if (summary) {
-          const summaryElement = document.createElement('p');
-          summaryElement.className = 'activity-summary';
-          summaryElement.textContent = summary;
-          card.appendChild(summaryElement);
-        }
         if (albumPhotos.length) {
           const albumWrap = document.createElement('div');
           albumWrap.className = 'activity-album-wrap';
@@ -1255,6 +1251,12 @@
             albumWrap.appendChild(noPhotos);
           }
           card.appendChild(albumWrap);
+        }
+        if (summary) {
+          const summaryElement = document.createElement('p');
+          summaryElement.className = 'activity-summary';
+          summaryElement.textContent = summary;
+          card.appendChild(summaryElement);
         }
         const instagramUrl = safeInstagramUrl(item.instagramUrl);
         if (instagramUrl) {
