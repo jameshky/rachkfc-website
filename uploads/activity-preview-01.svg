@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14253a"/><stop offset="1" stop-color="#344b60"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#e85a8a"/><stop offset="1" stop-color="#ce2864"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#bg)"/><circle cx="930" cy="170" r="115" fill="#c9b58b" opacity=".8"/><path d="M0 620 Q250 520 520 650 T1200 600 V900 H0Z" fill="#203c45"/><path d="M0 730 Q260 640 520 750 T1200 710 V900 H0Z" fill="#172f39"/>
+<g opacity=".95"><path d="M180 680 L180 430 Q180 370 235 370 Q290 370 290 430 L290 680Z" fill="#e8b18b"/><circle cx="235" cy="330" r="72" fill="#8b5a48"/><path d="M120 690 Q120 520 235 520 Q350 520 350 690Z" fill="#ce2864"/>
+<path d="M440 695 L440 455 Q440 390 500 390 Q560 390 560 455 L560 695Z" fill="#d79c75"/><circle cx="500" cy="350" r="75" fill="#604333"/><path d="M380 700 Q380 515 500 515 Q620 515 620 700Z" fill="#c9b58b"/>
+<path d="M730 690 L730 445 Q730 380 790 380 Q850 380 850 445 L850 690Z" fill="#efc7a6"/><circle cx="790" cy="345" r="76" fill="#9d7056"/><path d="M670 700 Q670 510 790 510 Q910 510 910 700Z" fill="#678f86"/></g>
+<rect x="54" y="58" width="440" height="62" rx="31" fill="url(#sun)"/><text x="274" y="99" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="27" letter-spacing="4">ILLUSTRATIVE DEMO</text>
+<text x="70" y="810" fill="#fff" font-family="Georgia,serif" font-size="48">Fellowship in action</text><text x="72" y="855" fill="#d9d4c9" font-family="Arial,sans-serif" font-size="22" letter-spacing="3">SAMPLE ALBUM IMAGE 01 · NOT A REAL EVENT PHOTO</text></svg>
