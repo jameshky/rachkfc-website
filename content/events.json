@@ -1,4 +1,65 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "demo-only-community-day",
+      "visibility": "published",
+      "startDate": "2026-10-12",
+      "endDate": "",
+      "title": {
+        "en": "Community Service Day — DEMO ONLY",
+        "zh": "社區服務日 — 示範內容"
+      },
+      "summary": {
+        "en": "This illustrative entry is only here to demonstrate the new Activities page and swipeable photo album. It is not a real RACHKFC event.",
+        "zh": "此示範項目只用作展示全新活動紀錄頁面及可滑動相簿，並非 RACHKFC 真實活動。"
+      },
+      "location": {
+        "en": "Hong Kong · Preview sample",
+        "zh": "香港 · 示範預覽"
+      },
+      "body": {
+        "en": "Illustrative preview content only. Replace this sample with a real Club activity before publication.",
+        "zh": "僅供版面預覽。正式發布前請以社團真實活動資料取代此示範項目。"
+      },
+      "image": "/uploads/activity-preview-01.svg",
+      "instagramUrl": "https://www.instagram.com/rachkfc/",
+      "photos": [
+        {
+          "image": "/uploads/activity-preview-01.svg",
+          "caption": {
+            "en": "Preview image 1 · Fellowship",
+            "zh": "示範圖片 1 · 友誼"
+          },
+          "altText": {
+            "en": "Illustrative demo artwork, not an actual event photograph",
+            "zh": "示範插畫，並非真實活動照片"
+          }
+        },
+        {
+          "image": "/uploads/activity-preview-02.svg",
+          "caption": {
+            "en": "Preview image 2 · Community",
+            "zh": "示範圖片 2 · 社區"
+          },
+          "altText": {
+            "en": "Illustrative demo artwork, not an actual event photograph",
+            "zh": "示範插畫，並非真實活動照片"
+          }
+        },
+        {
+          "image": "/uploads/activity-preview-03.svg",
+          "caption": {
+            "en": "Preview image 3 · People",
+            "zh": "示範圖片 3 · 人物"
+          },
+          "altText": {
+            "en": "Illustrative demo artwork, not an actual event photograph",
+            "zh": "示範插畫，並非真實活動照片"
+          }
+        }
+      ],
+      "registrationUrl": ""
+    }
+  ]
 }
