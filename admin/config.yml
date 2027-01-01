@@ -748,17 +748,17 @@ collections:
                     name: zh
                     widget: string
   - name: "events"
-    label: "Events"
+    label: "Activities"
     files:
       - name: "events-file"
-        label: "Events"
+        label: "Activity records"
         file: content/events.json
         fields:
           - label: "Schema version"
             name: "schemaVersion"
             widget: hidden
             default: 1
-          - label: "Event records"
+          - label: "Activity records"
             name: "items"
             widget: list
             fields:
@@ -825,6 +825,44 @@ collections:
                 name: "image"
                 widget: image
                 required: false
+              - label: "Instagram post URL"
+                name: "instagramUrl"
+                widget: string
+                hint: "Paste the public Instagram post or Reel URL."
+                required: true
+              - label: "Photo album"
+                name: "photos"
+                widget: list
+                required: true
+                fields:
+                  - label: "Photo"
+                    name: "image"
+                    widget: image
+                    required: true
+                  - label: "Caption"
+                    name: "caption"
+                    widget: object
+                    fields:
+                      - label: "English"
+                        name: en
+                        widget: string
+                        required: false
+                      - label: "繁體中文"
+                        name: zh
+                        widget: string
+                        required: false
+                  - label: "Alternative text"
+                    name: "altText"
+                    widget: object
+                    fields:
+                      - label: "English"
+                        name: en
+                        widget: string
+                        required: false
+                      - label: "繁體中文"
+                        name: zh
+                        widget: string
+                        required: false
               - label: "Registration / information URL"
                 name: "registrationUrl"
                 widget: string
