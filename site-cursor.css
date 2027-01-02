@@ -1,0 +1,64 @@
+/* Shared custom circular cursor for all public RACHKFC pages.
+   Only applies when a fine pointer (mouse/trackpad/stylus) is available. */
+html.has-site-cursor,
+html.has-site-cursor * {
+  cursor: none !important;
+}
+
+.site-cursor {
+  position: fixed;
+  z-index: 99999;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1px solid rgba(232, 90, 138, .95);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    width .25s ease,
+    height .25s ease,
+    background .25s ease,
+    border-color .25s ease,
+    opacity .18s ease;
+  mix-blend-mode: difference;
+  will-change: left, top;
+}
+
+.site-cursor.is-visible {
+  opacity: 1;
+}
+
+.site-cursor::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font: 700 7px/1 system-ui, sans-serif;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.site-cursor.is-active {
+  width: 58px;
+  height: 58px;
+  background: rgba(206, 40, 100, .18);
+  border-color: #e85a8a;
+}
+
+.site-cursor.is-active::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-cursor {
+    transition: opacity .18s ease;
+  }
+}

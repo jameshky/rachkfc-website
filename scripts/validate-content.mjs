@@ -110,6 +110,19 @@ function checkJavaScript(filePath) {
 checkJavaScript("index.html");
 checkJavaScript("contact.html");
 
+const sharedCursorCheck = spawnSync(process.execPath, ["--check", "site-cursor.js"], { encoding: "utf8" });
+if (sharedCursorCheck.status !== 0) fail(`Shared site cursor JavaScript syntax error: ${sharedCursorCheck.stderr || sharedCursorCheck.stdout}`);
+for (const page of ["index.html", "contact.html"]) {
+  const html = readFileSync(join(root, page), "utf8");
+  if (!html.includes('href="site-cursor.css"') || !html.includes('src="site-cursor.js"')) {
+    fail(`${page} is missing the shared cursor stylesheet or script.`);
+  }
+}
+const cursorCss = readFileSync(join(root, "site-cursor.css"), "utf8");
+if (!cursorCss.includes("cursor: none !important") || !cursorCss.includes(".site-cursor")) {
+  fail("Shared cursor stylesheet must hide native cursors and define the custom circular cursor.");
+}
+
 const workerCheck = spawnSync(process.execPath, ["--check", "cloudflare/decap-oauth/worker.js"], {
   encoding: "utf8",
 });

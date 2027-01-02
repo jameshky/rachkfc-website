@@ -636,42 +636,6 @@
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Custom cursor: only enabled for devices with a precise pointer. */
-    .custom-cursor {
-      position: fixed;
-      z-index: 2000;
-      top: 0;
-      left: 0;
-      width: 18px;
-      height: 18px;
-      border: 1px solid rgba(232,90,138,.9);
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%,-50%);
-      transition: width .25s ease, height .25s ease, background .25s ease, border-color .25s ease, opacity .25s ease;
-      mix-blend-mode: difference;
-    }
-    .custom-cursor::after {
-      content: attr(data-label);
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%,-50%);
-      font-size: 7px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      color: #fff;
-      opacity: 0;
-      white-space: nowrap;
-    }
-    .custom-cursor.active { width: 58px; height: 58px; background: rgba(206,40,100,.18); border-color: var(--magenta-soft); }
-    .custom-cursor.active::after { opacity: 1; }
-    @media (pointer:fine) and (hover:hover) {
-      body.use-custom-cursor, body.use-custom-cursor a, body.use-custom-cursor button { cursor: none; }
-      body.use-custom-cursor .custom-cursor { opacity: 1; }
-    }
-
     @media (max-width: 900px) {
       :root { --header-height: 88px; --page-pad: 5vw; }
       .about-grid { grid-template-columns: 1fr; gap: 52px; }
@@ -746,8 +710,10 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
+  <link rel="stylesheet" href="site-cursor.css">
+  <script src="site-cursor.js" defer></script>
 </head>
-<body class="intro-active use-custom-cursor">
+<body class="intro-active">
   <!-- Intro: click/tap anywhere to skip; intentionally no visible skip instruction. -->
   <div class="intro" id="intro" aria-label="RACHKFC opening animation" role="presentation">
     <div class="intro-line"></div>
@@ -764,7 +730,6 @@
     </div>
   </div>
 
-  <div class="custom-cursor" id="customCursor" data-label="VIEW" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <a class="header-brand" href="#home" aria-label="Rotaract Club of Hong Kong Financial Centre home" data-cursor="HOME">
@@ -1450,24 +1415,6 @@
       entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
     }, { threshold: .12 });
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-    // ---------------- CUSTOM CURSOR ----------------
-    const cursor = document.getElementById('customCursor');
-    const finePointer = window.matchMedia('(pointer:fine) and (hover:hover)').matches;
-    if (!finePointer) document.body.classList.remove('use-custom-cursor');
-    let cursorX = -40, cursorY = -40;
-    window.addEventListener('pointermove', (e) => {
-      cursorX = e.clientX; cursorY = e.clientY;
-      cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
-    }, { passive: true });
-    document.querySelectorAll('a, button, .impact-card, .about-photo-wrap').forEach((el) => {
-      el.addEventListener('pointerenter', () => {
-        if (!finePointer) return;
-        cursor.classList.add('active');
-        cursor.dataset.label = el.dataset.cursor || (el.tagName === 'BUTTON' ? 'SELECT' : 'VIEW');
-      });
-      el.addEventListener('pointerleave', () => cursor.classList.remove('active'));
-    });
 
     document.getElementById('yearNow').textContent = new Date().getFullYear();
     setLanguage('en');
