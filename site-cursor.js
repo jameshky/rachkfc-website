@@ -1,10 +1,12 @@
 (() => {
-  const hasFineHoverPointer = window.matchMedia(
-    '(any-pointer: fine) and (any-hover: hover)'
-  ).matches;
+  const hasFinePointer =
+    window.matchMedia('(pointer: fine)').matches ||
+    window.matchMedia('(any-pointer: fine)').matches;
 
-  // Touch-only devices have no visible system pointer to replace.
-  if (!hasFineHoverPointer) return;
+  // Only keep the native cursor on touch-only devices. Some desktop and
+  // hybrid browsers report hover capability inconsistently, so do not
+  // require an additional any-hover match.
+  if (!hasFinePointer) return;
 
   document.documentElement.classList.add('has-site-cursor');
 
@@ -54,7 +56,7 @@
   }
 
   // Delegated pointer tracking works for links/cards added after page load too.
-  document.addEventListener('pointermove', updateCursor, { passive: true });
+  document.addEventListener('pointermove', updateCursor, { passive: true, capture: true });
   window.addEventListener('blur', hideCursor);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) hideCursor();
